@@ -1,0 +1,17 @@
+
+Golden signature = 8a938723, mission length = 8266 cycles
+Physical storage bits: baseline = 8747, AEGIS = 10737
+Trials per rate = 200
+
+ rate     | avg upsets/run |        BASELINE (unprotected)       |          AEGIS-32 (hardened)        | AEGIS avg
+ 1e-9/b/c |  base   aegis  | OK    SDC   DET   HANG   success    | OK    SDC   DET   HANG   success    | repairs
+----------+----------------+-------------------------------------+-------------------------------------+---------
+      2   |   0.18   0.26  |  192     7     0     1     96.0%    |  200     0     0     0    100.0%    |   0.25
+     10   |   1.00   1.19  |  151    46     0     3     75.5%    |  200     0     0     0    100.0%    |   1.16
+     40   |   4.27   4.95  |   76   102     0    22     38.0%    |  200     0     0     0    100.0%    |   4.77
+    160   |  20.80  20.09  |    7   132     0    61      3.5%    |  200     0     0     0    100.0%    |  19.29
+    640   |  98.87  76.53  |    0    78     3   119      0.0%    |  186     0    14     0     93.0%    |  72.91
+   2560   | 358.88 173.70  |    0   107     6    87      0.0%    |   44     2   154     0     22.0%    | 159.41
+
+SDC = silent data corruption (wrong answer, no warning). DET = fail-safe trap.
+tb/tb_seu_campaign.v:89: $finish called at 125205081000 (1ps)
